@@ -1,81 +1,154 @@
 <!DOCTYPE html>
-<html lang="en-US">
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Color The Cars! — Official Page</title>
+    <style>
+        :root {
+            --bg: #ffffff;
+            --surface: #f8f9fa;
+            --text: #1f2937;
+            --text-muted: #6b7280;
+            --border: #e5e7eb;
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --success: #16a34a;
+        }
 
-  <head>
-    <meta charset='utf-8'>
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #111827;
+                --surface: #1f2937;
+                --text: #f3f4f6;
+                --text-muted: #9ca3af;
+                --border: #374151;
+                --primary: #3b82f6;
+                --primary-hover: #60a5fa;
+            }
+        }
 
-<!-- Begin Jekyll SEO tag v2.7.1 -->
-<title>WakenApps | wakenapps.github.io</title>
-<meta name="generator" content="Jekyll v3.9.0" />
-<meta property="og:title" content="WakenApps" />
-<meta property="og:locale" content="en_US" />
-<link rel="canonical" href="https://wakenapps.github.io/" />
-<meta property="og:url" content="https://wakenapps.github.io/" />
-<meta property="og:site_name" content="wakenapps.github.io" />
-<meta name="twitter:card" content="summary" />
-<meta property="twitter:title" content="WakenApps" />
-<script type="application/ld+json">
-{"url":"https://wakenapps.github.io/","@type":"WebSite","headline":"WakenApps","name":"wakenapps.github.io","@context":"https://schema.org"}</script>
-<!-- End Jekyll SEO tag -->
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
 
-    <link rel="stylesheet" type="text/css" media="screen" href="/assets/css/style.css?v=a124300a6414ccf61c394fa0bae37f984cf50ec8">
-    <!-- start custom head snippets, customize with your own _includes/head-custom.html file -->
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            padding: 2rem 1rem;
+        }
 
-<!-- Setup Google Analytics -->
+        .container {
+            max-width: 720px;
+            margin: 0 auto;
+        }
 
-<!-- You can set your favicon here -->
-<!-- link rel="shortcut icon" type="image/x-icon" href="/favicon.ico" -->
+        header {
+            text-align: center;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 2rem;
+        }
 
-<!-- end custom head snippets -->
+        h1 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
 
-  </head>
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
 
-  <body>
-    <div class="container-lg px-3 my-5 markdown-body">
-      <h1>WakenApps</h1>
-      <p>Coming soon...</p>
-    </div>
-    <p>
-      <span id="visitor-badge" style="vertical-align: middle; margin-left: 8px;"></span>
-    </p>
-    <script>
-      (async function () {
+        section {
+            margin-bottom: 3rem;
+        }
+
+        h2 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        h3 {
+            font-size: 1.15rem;
+            margin: 1.5rem 0 0.5rem;
+        }
+
+        p {
+            margin-bottom: 1rem;
+        }
+
+        footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem; /* Защита от слипания на узких экранах */
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Color The Cars!</h1>
+        <p class="subtitle">The coloring book with sports cars</p>
+    </header>
+
+    <section id="about">
+        <p>Coming soon...</p>
+    </section>
+
+    <footer>
+        <span>&copy; 2026 WakenApps</span>
+        <div id="visitor-badge"></div>
+    </footer>
+</div>
+
+<script>
+    (async function () {
         const BADGE_URL = "https://api.visitorbadge.io/api/combined?path=https%3A%2F%2Fwakenapps.github.io%2Findex.html&labelColor=%23263759&countColor=%23263759&style=flat&labelStyle=none";
-        const STATUS_URL = "https://visitorbadge.io/status?path=https%3A%2F%2Fwakenapps.github.io%2Findex.html";
+        // const STATUS_URL = "https://visitorbadge.io/status?path=https%3A%2F%2Fwakenapps.github.io%2Findex.html"; //ссылка на статистику: при клике на бейдж откроется страница со сводкой просмотров
         const STORAGE_KEY = "visitor_badge_cache";
         const TTL_MS = 24 * 60 * 60 * 1000; // 24 часа в миллисекундах
         const container = document.getElementById("visitor-badge");
 
         const renderBadge = (content) => {
-          container.innerHTML = content;
+        // container.innerHTML = `<a href="${STATUS_URL}" target="_blank" rel="noopener noreferrer">${content}</a>`;
+        container.innerHTML = content;
         };
 
         try {
-          const rawCache = localStorage.getItem(STORAGE_KEY);
-          if (rawCache) {
+        const rawCache = localStorage.getItem(STORAGE_KEY);
+        if (rawCache) {
             const { svg, timestamp } = JSON.parse(rawCache);
             if (svg && Date.now() - timestamp < TTL_MS) {
-              renderBadge(svg);
-              return;
+            renderBadge(svg);
+            return;
             }
-          }
+        }
 
-          const response = await fetch(BADGE_URL);
-          if (response.ok) {
+        const response = await fetch(BADGE_URL);
+        if (response.ok) {
             const svgText = await response.text();
             localStorage.setItem(
-              STORAGE_KEY,
-              JSON.stringify({ svg: svgText, timestamp: Date.now() })
+            STORAGE_KEY,
+            JSON.stringify({ svg: svgText, timestamp: Date.now() })
             );
             renderBadge(svgText);
-          }
-        } catch (e) {
-          renderBadge(`<img src="${BADGE_URL}" alt="Visitors" />`);
         }
-      })();
-    </script>
-  </body>
+        } catch (e) {
+        renderBadge(`<img src="${BADGE_URL}" alt="Visitors" />`);
+        }
+    })();
+</script>
 
+</body>
 </html>

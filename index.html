@@ -42,24 +42,31 @@
       (async function () {
         const BADGE_URL = "https://api.visitorbadge.io/api/combined?path=https%3A%2F%2Fwakenapps.github.io%2Findex.html&labelColor=%23263759&countColor=%23263759&style=flat&labelStyle=none";
         const STATUS_URL = "https://visitorbadge.io/status?path=https%3A%2F%2Fwakenapps.github.io%2Findex.html";
-        const STORAGE_KEY = "visitor_badge_svg";
+        const STORAGE_KEY = "visitor_badge_cache";
+        const TTL_MS = 24 * 60 * 60 * 1000; // 24 часа в миллисекундах
         const container = document.getElementById("visitor-badge");
 
         const renderBadge = (content) => {
-          container.innerHTML = `<a href="${STATUS_URL}" target="_blank" rel="noopener noreferrer">${content}</a>`;
+          container.innerHTML = content;
         };
 
-        const cachedSvg = localStorage.getItem(STORAGE_KEY);
-        if (cachedSvg) {
-          renderBadge(cachedSvg);
-          return;
-        }
-
         try {
+          const rawCache = localStorage.getItem(STORAGE_KEY);
+          if (rawCache) {
+            const { svg, timestamp } = JSON.parse(rawCache);
+            if (svg && Date.now() - timestamp < TTL_MS) {
+              renderBadge(svg);
+              return;
+            }
+          }
+
           const response = await fetch(BADGE_URL);
           if (response.ok) {
             const svgText = await response.text();
-            localStorage.setItem(STORAGE_KEY, svgText);
+            localStorage.setItem(
+              STORAGE_KEY,
+              JSON.stringify({ svg: svgText, timestamp: Date.now() })
+            );
             renderBadge(svgText);
           }
         } catch (e) {

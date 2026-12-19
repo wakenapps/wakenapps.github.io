@@ -38,6 +38,34 @@
       <p>Coming soon...</p>
       <p><a href="https://visitorbadge.io/status?path=https%3A%2F%2Fwakenapps.github.io%2Findex.html"><img src="https://api.visitorbadge.io/api/combined?path=https%3A%2F%2Fwakenapps.github.io%2Findex.html&labelColor=%23263759&countColor=%23263759&style=flat&labelStyle=none" /></a></p>
     </div>
+    <div id="visitor-badge" style="margin-top: 24px;"></div>
+    <script>
+      (async function () {
+        const BADGE_URL = <a href="https://visitorbadge.io/status?path=https%3A%2F%2Fwakenapps.github.io%2Findex.html"><img     src="https://api.visitorbadge.io/api/combined?path=https%3A%2F%2Fwakenapps.github.io%2Findex.html&labelColor=%23263759&countColor=%23263759&style=flat&labelStyle=none" /></a>;
+        const STORAGE_KEY = "privacy_policy_badge_svg";
+        const container = document.getElementById("visitor-badge");
+
+        // Если пользователь уже заходил — показываем кэшированный SVG без запроса к серверу
+        const cachedSvg = localStorage.getItem(STORAGE_KEY);
+        if (cachedSvg) {
+          container.innerHTML = cachedSvg;
+          return;
+        }
+
+        // При первом визите загружаем бейдж (счётчик +1) и сохраняем картинку
+        try {
+          const response = await fetch(BADGE_URL);
+          if (response.ok) {
+            const svgText = await response.text();
+            localStorage.setItem(STORAGE_KEY, svgText);
+            container.innerHTML = svgText;
+          }
+        } catch (e) {
+          // Фолбэк на обычный тег img, если fetch заблокирован
+          container.innerHTML = `<img src="${BADGE_URL}" alt="Visitors" />`;
+        }
+      })();
+    </script>
   </body>
 
 </html>

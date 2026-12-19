@@ -46,7 +46,7 @@
         const container = document.getElementById("visitor-badge");
 
         const renderBadge = (content) => {
-          container.innerHTML = content;
+          container.innerHTML = `<a href="${STATUS_URL}" target="_blank" rel="noopener noreferrer">${content}</a>`;
         };
 
         const cachedSvg = localStorage.getItem(STORAGE_KEY);

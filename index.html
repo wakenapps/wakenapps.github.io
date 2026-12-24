@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="/favicon.png" sizes="any">
     <title>Color The Cars! — Official Page</title>
     <style>
         :root {
@@ -82,6 +83,95 @@
             margin-bottom: 1rem;
         }
 
+        .card {
+            background-color: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .wallet-item {
+            margin-bottom: 1.25rem;
+        }
+
+        .wallet-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .wallet-label {
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin-bottom: 0.35rem;
+            display: block;
+        }
+
+        .network-badge {
+            font-size: 0.8rem;
+            background: var(--border);
+            padding: 2px 6px;
+            border-radius: 4px;
+            margin-left: 6px;
+            font-weight: normal;
+        }
+
+        .address-box {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        .address-text {
+            flex: 1;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            padding: 0.5rem 0.75rem;
+            border-radius: 6px;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.9rem;
+            overflow-x: auto;
+            white-space: nowrap;
+        }
+
+        .copy-btn {
+            background-color: var(--primary);
+            color: #ffffff;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            flex-shrink: 0;
+        }
+
+        .copy-btn:hover {
+            background-color: var(--primary-hover);
+        }
+
+        .copy-btn.copied {
+            background-color: var(--success);
+        }
+
+        .disclaimer {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-top: 1.25rem;
+            margin-bottom: 0;
+        }
+
+        .custom-link {
+            color: var(--primary);
+            text-decoration: none;
+            transition: color 0.2s ease; /* Плавный переход цвета */
+        }
+
+        .custom-link:hover {
+            color: var(--primary-hover);
+            text-decoration: underline;
+        }
+
         footer {
             display: flex;
             justify-content: space-between;
@@ -103,7 +193,68 @@
     </header>
 
     <section id="about">
-        <p>Coming soon...</p>
+        <h2>About the App</h2>
+        <p><strong>«Color The Cars!»</strong> is a free and lightweight application built independently by <strong>WakenApps</strong>.</p>
+        <p>If you have any questions about the app, feel free to reach out via email: <a href="mailto:123wakeapp@gmail.com" class="custom-link">123wakeapp@gmail.com</a>.</p>
+    </section>
+
+    <section id="support">
+        <h2>Support the Development</h2>
+        <p>This project is completely free to use and does not contain paid subscriptions. If you find it useful and want to support future updates, you can send a voluntary tip to one of the crypto wallets below:</p>
+
+        <div class="card">
+            <div class="wallet-item">
+                <span class="wallet-label">USDC <span class="network-badge">Network: Arbitrum, Base, Optimism, Polygon</span></span>
+                <div class="address-box">
+                    <div class="address-text" id="addr-usdc">0xAC292618237690d778d44C56f7836aB24de67d47</div>
+                    <button class="copy-btn" onclick="copyAddress('addr-usdc', this)">Copy</button>
+                </div>
+            </div>
+
+            <div class="wallet-item">
+                <span class="wallet-label">USDT <span class="network-badge">Network: TRC-20 (Tron)</span></span>
+                <div class="address-box">
+                    <div class="address-text" id="addr-usdt-trc20">TYfMXmRdBFYg21n6VJL94hY7b5gPuAR5zg</div>
+                    <button class="copy-btn" onclick="copyAddress('addr-usdt-trc20', this)">Copy</button>
+                </div>
+            </div>
+
+            <div class="wallet-item">
+                <span class="wallet-label">USDT <span class="network-badge">Network: BEP-20, ERC-20</span></span>
+                <div class="address-box">
+                    <div class="address-text" id="addr-usdt-bep20">0xAC292618237690d778d44C56f7836aB24de67d47</div>
+                    <button class="copy-btn" onclick="copyAddress('addr-usdt-bep20', this)">Copy</button>
+                </div>
+            </div>
+
+            <div class="wallet-item">
+                <span class="wallet-label">TON / USDT <span class="network-badge">Network: TON</span></span>
+                <div class="address-box">
+                    <div class="address-text" id="addr-ton">UQARNY34hHJ_2nawlnCzBy_h9qvjv3QuDKyBCX4xu-x4yPvj</div>
+                    <button class="copy-btn" onclick="copyAddress('addr-ton', this)">Copy</button>
+                </div>
+            </div>
+
+            <div class="wallet-item">
+                <span class="wallet-label">SOL / USDT / USDC <span class="network-badge">Network: Solana</span></span>
+                <div class="address-box">
+                    <div class="address-text" id="addr-sol">6jWYPgNB18Z7aqH34DYvX4paZFTFLbT9aog6sa1Pe3yE</div>
+                    <button class="copy-btn" onclick="copyAddress('addr-sol', this)">Copy</button>
+                </div>
+            </div>
+
+            <div class="wallet-item">
+                <span class="wallet-label">BTC <span class="network-badge">Network: Bitcoin</span></span>
+                <div class="address-box">
+                    <div class="address-text" id="addr-btc">bc1q9695xqeeukh5l9xcevemhg72mfly4jjrpgl5ds</div>
+                    <button class="copy-btn" onclick="copyAddress('addr-btc', this)">Copy</button>
+                </div>
+            </div>
+
+            <p class="disclaimer">
+                * Please double-check the network before sending. All contributions are strictly voluntary tips and do not unlock any extra features inside the app.
+            </p>
+        </div>
     </section>
 
     <footer>
@@ -113,15 +264,28 @@
 </div>
 
 <script>
+    function copyAddress(elementId, button) {
+        const text = document.getElementById(elementId).innerText;
+        navigator.clipboard.writeText(text).then(() => {
+            const originalText = button.innerText;
+            button.innerText = 'Copied!';
+            button.classList.add('copied');
+            setTimeout(() => {
+                button.innerText = originalText;
+                button.classList.remove('copied');
+            }, 2000);
+        });
+    }
+</script>
+
+<script>
     (async function () {
         const BADGE_URL = "https://api.visitorbadge.io/api/combined?path=https%3A%2F%2Fwakenapps.github.io%2Findex.html&labelColor=%23263759&countColor=%23263759&style=flat&labelStyle=none";
-        // const STATUS_URL = "https://visitorbadge.io/status?path=https%3A%2F%2Fwakenapps.github.io%2Findex.html"; //ссылка на статистику: при клике на бейдж откроется страница со сводкой просмотров
         const STORAGE_KEY = "visitor_badge_cache";
-        const TTL_MS = 24 * 60 * 60 * 1000; // 24 часа в миллисекундах
+        const TTL_MS = 24 * 60 * 60 * 1000;
         const container = document.getElementById("visitor-badge");
 
         const renderBadge = (content) => {
-        // container.innerHTML = `<a href="${STATUS_URL}" target="_blank" rel="noopener noreferrer">${content}</a>`;
         container.innerHTML = content;
         };
 
